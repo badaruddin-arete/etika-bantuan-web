@@ -1,0 +1,43 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Etika Bantuan Web: Antarmuka Audit Komparatif Veto Deontologis Kant dan Kalkulus Utilitarian Bentham",
+  "description": "Antarmuka web riset untuk mengaudit seleksi penerima bantuan sosial melalui dua kerangka etika: kalkulus utilitarian Bentham dan kewajiban deontologis Kant yang berkedudukan sebagai veto. Mode simulasi klien menjalankan port deterministik dari mesin etika-bantuan-api di peramban, sedangkan mode live memanggil API tersebut. Angka kebijakan bersifat ilustratif. Kode sumber berlisensi MIT; desain antarmuka, visualisasi audit, diagram, dan dokumentasi berlisensi CC BY 4.0.",
+  "version": "1.0.0",
+  "datePublished": "2026-12-12",
+  "codeRepository": "https://github.com/badaruddin-arete/etika-bantuan-web",
+  "url": "https://badaruddin-arete.github.io/etika-bantuan-web/",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "M.",
+      "familyName": "Badaruddin"
+    }
+  ],
+  "keywords": [
+    "algorithmic-governance",
+    "computational-ethics",
+    "deontology",
+    "utilitarianism",
+    "explainable-ai",
+    "social-assistance",
+    "audit-interface"
+  ],
+  "programmingLanguage": "TypeScript",
+  "runtimePlatform": "Peramban web modern",
+  "softwareRequirements": [
+    "react",
+    "@tanstack/react-start",
+    "vite",
+    "tailwindcss"
+  ],
+  "relatedLink": [
+    "https://github.com/badaruddin-arete/etika-bantuan-api",
+    "https://doi.org/10.5281/zenodo.25110546"
+  ],
+  "inLanguage": "id"
+}

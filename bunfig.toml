@@ -1,0 +1,4 @@
+[install]
+saveTextLockfile = true
+# Pelindung rantai pasok: versi paket yang terbit kurang dari 24 jam dilewati.
+minimumReleaseAge = 86400

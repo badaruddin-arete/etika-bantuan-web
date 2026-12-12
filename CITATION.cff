@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "Gunakan metadata berikut untuk menyitasi perangkat lunak ini."
+title: "Etika Bantuan Web: Antarmuka Audit Komparatif Veto Deontologis Kant dan Kalkulus Utilitarian Bentham"
+type: software
+authors:
+  - family-names: "Badaruddin"
+    given-names: "M."
+version: "1.0.0"
+date-released: "2026-12-12"
+repository-code: "https://github.com/badaruddin-arete/etika-bantuan-web"
+url: "https://badaruddin-arete.github.io/etika-bantuan-web/"
+license: MIT
+abstract: >-
+  Antarmuka web riset untuk mengaudit seleksi penerima bantuan sosial melalui
+  dua kerangka etika: kalkulus utilitarian Bentham dan kewajiban deontologis
+  Kant yang berkedudukan sebagai veto. Mode simulasi klien menjalankan port
+  deterministik dari mesin etika-bantuan-api di peramban, sedangkan mode live
+  memanggil API tersebut. Angka kebijakan bersifat ilustratif. Kode sumber
+  berlisensi MIT; desain antarmuka, visualisasi audit, diagram, dan
+  dokumentasi berlisensi CC BY 4.0.
+keywords:
+  - algorithmic-governance
+  - computational-ethics
+  - deontology
+  - utilitarianism
+  - explainable-ai
+  - social-assistance
+  - audit-interface
+references:
+  - type: software
+    title: "API Etika Seleksi Bantuan Sosial: Veto Deontologis Kant dan Kalkulus Utilitarian Bentham dalam Sistem Keputusan Terbuka"
+    authors:
+      - family-names: "Badaruddin"
+        given-names: "M."
+    version: "1.0.0"
+    year: 2026
+    doi: 10.5281/zenodo.25110546
+    repository-code: "https://github.com/badaruddin-arete/etika-bantuan-api"
+    url: "https://badaruddin-arete.github.io/etika-bantuan-api/"
+    license: MIT

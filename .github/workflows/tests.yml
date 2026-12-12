@@ -1,0 +1,37 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: uji dan build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run test
+      - run: bun run build
+        env:
+          VITE_BASE_PATH: /etika-bantuan-web/
+      - name: Periksa artefak open-science dan hasil build
+        run: |
+          for berkas in \
+            CITATION.cff \
+            codemeta.json \
+            LICENSE \
+            LICENSE-CONTENT \
+            docs/arsitektur-antarmuka-audit.png \
+            docs/matriks-perbandingan-etika.png \
+            dist/client/index.html \
+            dist/client/404.html
+          do
+            test -s "$berkas" || { echo "Berkas tidak ada atau kosong: $berkas"; exit 1; }
+          done

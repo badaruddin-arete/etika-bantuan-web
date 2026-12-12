@@ -6,6 +6,8 @@
 
 **Backend API Pasangan:** https://github.com/badaruddin-arete/etika-bantuan-api (DOI: 10.5281/zenodo.25110546)
 
+**Dokumentasi Kurasi (Notion):** https://salt-pisces-192.notion.site/Etika-Bantuan-Web-Antarmuka-Audit-Komparatif-Veto-Deontologis-Kant-dan-Kalkulus-Utilitarian-Bentham-43495901f67181229424efad158020b3
+
 Antarmuka audit komparatif untuk seleksi bantuan sosial. Setiap keputusan ditampilkan melalui dua kerangka etika, sehingga alasan di balik status, urutan pendanaan, dan indikator bias dapat ditelusuri:
 
 - **Veto deontologis Kant:** pemohon berpendapatan di bawah batas kemiskinan *dan* berpenyakit kronis wajib dibantu. Kewajiban ini mendahului seluruh hitungan skor.

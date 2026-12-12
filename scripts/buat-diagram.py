@@ -21,6 +21,7 @@ import matplotlib
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.offsetbox import AnnotationBbox, HPacker, TextArea  # noqa: E402
 from matplotlib.patches import FancyArrowPatch, Rectangle  # noqa: E402
 
 AKAR = Path(__file__).resolve().parents[1]
@@ -229,10 +230,23 @@ def matriks() -> None:
         "TIDAK_LAYAK": "tidak layak",
         "ANGGARAN_HABIS": "anggaran habis",
     }
-    ringkas = "  ·  ".join(
-        f"{pemohon[i]['nama'].split(' (')[0]}: {status[akhir[i]['status_alokasi']]}" for i in urutan
+    # Warna status: navy untuk wajib Kant, tembaga untuk Bentham, vermilion untuk ditolak.
+    potongan = [TextArea("Status akhir —", textprops={"fontsize": 9, "color": TINTA})]
+    for i in urutan:
+        a = akhir[i]
+        warna = BIAS if a["status_alokasi"] != "DITERIMA" else KANT if a["wajib_kant"] else BENTHAM
+        teks = f"{pemohon[i]['nama'].split(' (')[0]}: {status[a['status_alokasi']]}"
+        potongan.append(TextArea(teks, textprops={"fontsize": 9, "color": warna, "fontweight": "bold"}))
+    gambar.add_artist(
+        AnnotationBbox(
+            HPacker(children=potongan, sep=14, pad=0, align="baseline"),
+            (0.035, 0.066),
+            xycoords="figure fraction",
+            box_alignment=(0, 0.5),
+            frameon=False,
+            pad=0,
+        )
     )
-    gambar.text(0.035, 0.062, f"Status akhir — {ringkas}", fontsize=9)
     gambar.text(
         0.035,
         0.025,

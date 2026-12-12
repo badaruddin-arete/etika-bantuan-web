@@ -6,6 +6,8 @@ import {
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar,
 } from "@/components/ui/sidebar";
 import { Switch } from "@/components/ui/switch";
+import { useAudit } from "@/lib/audit";
+import { periksaKebijakan } from "@/lib/mesin";
 import { useMode } from "@/lib/mode";
 
 const items = [
@@ -25,7 +27,7 @@ function AppSidebar() {
     <Sidebar collapsible="icon">
       <SidebarHeader className="border-b border-sidebar-border px-3 py-4">
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border border-foreground font-serif text-sm">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm bg-kant font-serif text-sm text-background">
             EB
           </div>
           {!collapsed && (
@@ -43,7 +45,12 @@ function AppSidebar() {
             <SidebarMenu>
               {items.map((it) => (
                 <SidebarMenuItem key={it.url}>
-                  <SidebarMenuButton asChild isActive={terhidrasi && path === it.url} tooltip={it.title}>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={terhidrasi && path === it.url}
+                    tooltip={it.title}
+                    className="data-[active=true]:bg-primary data-[active=true]:text-primary-foreground data-[active=true]:hover:bg-primary data-[active=true]:hover:text-primary-foreground"
+                  >
                     <Link to={it.url}>
                       <it.icon className="h-4 w-4" />
                       <span>{it.title}</span>
@@ -61,8 +68,16 @@ function AppSidebar() {
 
 function ConnectionChip() {
   const { mode, setMode, health } = useMode();
+  const { kebijakanAktif } = useAudit();
   const live = mode === "live";
-  const tone = live && health === "down" ? "border-bad text-bad" : live ? "border-kant text-kant" : "border-foreground";
+  // Pil berwarna merah bila server tidak terjangkau atau pagar etika dilanggar.
+  const dilanggar = !!kebijakanAktif && periksaKebijakan(kebijakanAktif) !== null;
+  const tone =
+    dilanggar || (live && health === "down")
+      ? "border-bad bg-bad-tint text-bad"
+      : live && health !== "ok"
+        ? "border-kant bg-background text-kant"
+        : "border-kant-garis bg-kant-tint text-kant";
   const label = !live
     ? "Simulasi Klien · Deterministik"
     : health === "down"
@@ -74,7 +89,8 @@ function ConnectionChip() {
     <div className="flex min-w-0 items-center gap-2 sm:gap-3">
       <span
         role="status"
-        className={`inline-flex min-w-0 items-center rounded-sm border bg-background px-2 py-0.5 text-xs ${tone}`}
+        title={dilanggar ? "Pagar etika dilanggar" : undefined}
+        className={`inline-flex min-w-0 items-center rounded-sm border px-2 py-0.5 text-xs ${tone}`}
       >
         {label}
       </span>

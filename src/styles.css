@@ -41,6 +41,9 @@
   --color-bentham: var(--bentham);
   --color-kant: var(--kant);
   --color-bad: var(--bad);
+  --color-kant-tint: var(--kant-tint);
+  --color-kant-garis: var(--kant-garis);
+  --color-bad-tint: var(--bad-tint);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -62,6 +65,9 @@
   --kant: #1e3a5f;
   --bentham: #b45309;
   --bad: #b91c1c;
+  --kant-tint: #eff6ff;
+  --kant-garis: #bfdbfe;
+  --bad-tint: #fef2f2;
 
   --background: var(--latar);
   --foreground: var(--tinta);
@@ -69,7 +75,7 @@
   --card-foreground: var(--tinta);
   --popover: var(--latar);
   --popover-foreground: var(--tinta);
-  --primary: var(--tinta);
+  --primary: var(--kant);
   --primary-foreground: var(--latar);
   --secondary: var(--panel);
   --secondary-foreground: var(--tinta);
@@ -84,7 +90,7 @@
   --ring: var(--kant);
   --sidebar: var(--panel);
   --sidebar-foreground: var(--tinta);
-  --sidebar-primary: var(--tinta);
+  --sidebar-primary: var(--kant);
   --sidebar-primary-foreground: var(--latar);
   --sidebar-accent: var(--latar);
   --sidebar-accent-foreground: var(--tinta);

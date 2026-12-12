@@ -7,6 +7,14 @@ import { formatRupiah, type Alokasi } from "@/lib/api";
 import type { HasilTersimpan } from "@/lib/audit";
 import type { HasilAnalisis } from "@/lib/mesin";
 
+/** Garis tepi baris: navy untuk wajib Kant, vermilion untuk ditolak, tembaga selebihnya. */
+const tepiLensa = (a: Alokasi) =>
+  a.wajib_kant
+    ? "border-l-kant"
+    : a.status_alokasi === "TIDAK_LAYAK"
+      ? "border-l-bad"
+      : "border-l-bentham";
+
 function Rincian({ alokasi, analisis }: { alokasi: Alokasi; analisis?: HasilAnalisis | undefined }) {
   const banding = analisis?.perbandingan_bentham_vs_kant;
   const bias = analisis?.skor_potensi_bias;
@@ -21,11 +29,11 @@ function Rincian({ alokasi, analisis }: { alokasi: Alokasi; analisis?: HasilAnal
       {banding && bias && (
         <>
           <div className="grid gap-px border bg-border lg:grid-cols-2">
-            <div className="bg-background p-3">
+            <div className="border-t-2 border-t-kant bg-background p-3">
               <div className="text-xs font-medium text-kant">Uji kewajiban Kant</div>
               <p className="mt-1">{banding.kant.alasan}</p>
             </div>
-            <div className="bg-background p-3">
+            <div className="border-t-2 border-t-bentham bg-background p-3">
               <div className="text-xs font-medium text-bentham">Kalkulus Bentham</div>
               <p className="num mt-1">{banding.bentham.alasan}</p>
             </div>
@@ -108,7 +116,13 @@ export function HasilAudit({
         {kartu.map((c) => (
           <div key={c.label} className={`bg-card p-4 ${c.kant ? "border-l-2 border-l-kant" : ""}`}>
             <div className="text-xs text-muted-foreground">{c.label}</div>
-            <div className="num mt-1 text-xl font-medium">{c.nilai}</div>
+            <div
+              className={`num mt-1 text-xl font-medium ${
+                !c.kant ? "" : r.wajib_kant_tidak_terdanai > 0 ? "text-bad" : "text-kant"
+              }`}
+            >
+              {c.nilai}
+            </div>
           </div>
         ))}
       </div>
@@ -137,7 +151,7 @@ export function HasilAudit({
               <th className="p-3 font-normal">Nama</th>
               <th className="p-3 font-normal">Status</th>
               <th className="p-3 font-normal">Dasar</th>
-              <th className="p-3 font-normal">Skor gabungan</th>
+              <th className="p-3 font-normal text-bentham">Skor gabungan</th>
               <th className="p-3 font-normal">Bias</th>
               <th className="p-3 text-right font-normal">Dana</th>
             </tr>
@@ -148,7 +162,7 @@ export function HasilAudit({
               return (
                 <Fragment key={a.indeks_input}>
                   <tr
-                    className="cursor-pointer border-b hover:bg-card"
+                    className={`cursor-pointer border-b border-l-2 hover:bg-card ${tepiLensa(a)}`}
                     onClick={() => alihkan(a.indeks_input)}
                     tabIndex={0}
                     aria-expanded={buka}
@@ -169,7 +183,7 @@ export function HasilAudit({
                     <td className="num p-3">{a.peringkat}</td>
                     <td className="p-3">{a.nama}</td>
                     <td className="p-3">
-                      <LencanaStatus status={a.status_alokasi} />
+                      <LencanaStatus status={a.status_alokasi} kant={a.wajib_kant} />
                     </td>
                     <td className="p-3">
                       <LencanaDasar kant={a.wajib_kant} />
@@ -201,7 +215,10 @@ export function HasilAudit({
         {data.alokasi.map((a) => {
           const buka = terbuka.has(a.indeks_input);
           return (
-            <li key={a.indeks_input} className="min-w-0 space-y-3 rounded-sm border p-4">
+            <li
+              key={a.indeks_input}
+              className={`min-w-0 space-y-3 rounded-sm border border-l-2 p-4 ${tepiLensa(a)}`}
+            >
               <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
                 <h3 className="min-w-0 break-words text-sm font-medium">
                   <span className="num text-muted-foreground">{a.peringkat}. </span>
@@ -217,7 +234,7 @@ export function HasilAudit({
                   {buka ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
                 </Button>
               </div>
-              <LencanaStatus status={a.status_alokasi} />
+              <LencanaStatus status={a.status_alokasi} kant={a.wajib_kant} />
               <dl className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-2 text-xs">
                 <dt className="text-muted-foreground">Dasar</dt>
                 <dd>

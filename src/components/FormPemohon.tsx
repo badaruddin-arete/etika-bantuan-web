@@ -148,7 +148,7 @@ export function FormPemohon() {
   const label = (teks: string) => <span className="text-xs text-muted-foreground">{teks}</span>;
 
   return (
-    <section className="rounded-md border bg-card">
+    <section className="rounded-md border border-t-2 border-t-bentham bg-card">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b p-4 sm:flex sm:justify-between">
         <h2 className="text-sm font-medium">
           Pemohon <span className="num text-muted-foreground">({rows.length})</span>

@@ -77,10 +77,14 @@ function Entri({ entri }: { entri: EntriRiwayat }) {
             {entri.hasil.alokasi.map((a) => (
               <li key={a.indeks_input} className="flex flex-wrap items-center gap-2 py-2">
                 <span className="num w-8 text-muted-foreground">{a.peringkat}.</span>
-                <span className="min-w-0 flex-1 break-words">{a.nama}</span>
+                <span className="min-w-40 flex-1 break-words">{a.nama}</span>
                 <LencanaDasar kant={a.wajib_kant} />
-                <LencanaStatus status={a.status_alokasi} />
-                <span className="num w-12 text-right">{a.skor_gabungan.toFixed(1)}</span>
+                <LencanaStatus status={a.status_alokasi} kant={a.wajib_kant} />
+                <span
+                  className={`num w-12 text-right ${a.wajib_kant ? "text-kant" : "text-bentham"}`}
+                >
+                  {a.skor_gabungan.toFixed(1)}
+                </span>
               </li>
             ))}
           </ol>

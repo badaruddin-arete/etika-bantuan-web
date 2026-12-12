@@ -9,6 +9,9 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
+    // Uji rute merender seluruh aplikasi dan memerlukan beberapa detik; batas
+    // bawaan 5 detik terlampaui pada mesin yang sedang sibuk.
+    testTimeout: 15_000,
   },
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },

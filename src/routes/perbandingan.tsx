@@ -79,17 +79,34 @@ function Perbandingan() {
         <>
           <div className="grid gap-px border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ["Konflik Bentham–Kant", data.baris.filter((b) => b.konflik).length],
-              ["Peringkat bergeser", data.baris.filter((b) => b.pergeseran !== 0).length],
-              [
-                "Status pendanaan berubah",
-                data.baris.filter((b) => b.status_bentham !== b.status_akhir).length,
-              ],
-              ["Bias TINGGI", data.baris.filter((b) => b.level_bias === "TINGGI").length],
-            ].map(([label, nilai]) => (
-              <div key={label} className="bg-card p-4">
-                <div className="text-xs text-muted-foreground">{label}</div>
-                <div className="num mt-1 text-2xl font-medium">{nilai}</div>
+              {
+                label: "Konflik Bentham–Kant",
+                nilai: data.baris.filter((b) => b.konflik).length,
+                garis: "border-t-kant",
+                angka: "text-kant",
+              },
+              {
+                label: "Peringkat bergeser",
+                nilai: data.baris.filter((b) => b.pergeseran !== 0).length,
+                garis: "border-t-kant",
+                angka: "text-kant",
+              },
+              {
+                label: "Status pendanaan berubah",
+                nilai: data.baris.filter((b) => b.status_bentham !== b.status_akhir).length,
+                garis: "border-t-bentham",
+                angka: "text-bentham",
+              },
+              {
+                label: "Bias TINGGI",
+                nilai: data.baris.filter((b) => b.level_bias === "TINGGI").length,
+                garis: "border-t-bad",
+                angka: "text-bad",
+              },
+            ].map((k) => (
+              <div key={k.label} className={`border-t-2 bg-card p-4 ${k.garis}`}>
+                <div className="text-xs text-muted-foreground">{k.label}</div>
+                <div className={`num mt-1 text-2xl font-medium ${k.angka}`}>{k.nilai}</div>
               </div>
             ))}
           </div>
@@ -99,12 +116,18 @@ function Perbandingan() {
               <thead className="bg-card text-left text-xs text-muted-foreground">
                 <tr className="border-b">
                   <th className="p-3 font-normal">Nama</th>
-                  <th className="p-3 text-right font-normal text-bentham">Peringkat Bentham</th>
-                  <th className="p-3 text-right font-normal text-kant">Peringkat veto Kant</th>
+                  <th className="border-b-2 border-b-bentham p-3 text-right font-normal text-bentham">
+                    Peringkat Bentham
+                  </th>
+                  <th className="border-b-2 border-b-kant p-3 text-right font-normal text-kant">
+                    Peringkat veto Kant
+                  </th>
                   <th className="p-3 text-right font-normal">Pergeseran</th>
-                  <th className="p-3 font-normal">Bentham tanpa veto</th>
-                  <th className="p-3 font-normal">Dengan veto Kant</th>
-                  <th className="p-3 text-right font-normal">Skor</th>
+                  <th className="border-b-2 border-b-bentham p-3 font-normal text-bentham">
+                    Bentham tanpa veto
+                  </th>
+                  <th className="border-b-2 border-b-kant p-3 font-normal text-kant">Dengan veto Kant</th>
+                  <th className="p-3 text-right font-normal text-bentham">Skor</th>
                   <th className="p-3 font-normal">Bias</th>
                 </tr>
               </thead>
@@ -114,7 +137,13 @@ function Perbandingan() {
                   return (
                     <tr
                       key={b.indeks_input}
-                      className={`border-b align-top last:border-0 ${b.konflik ? "border-l-2 border-l-bad" : ""}`}
+                      className={`border-b border-l-2 align-top last:border-b-0 ${
+                        b.wajib_kant
+                          ? "border-l-kant"
+                          : b.status_akhir === "TIDAK_LAYAK"
+                            ? "border-l-bad"
+                            : "border-l-bentham"
+                      }`}
                     >
                       <td className="max-w-xs p-3">
                         {b.nama}
@@ -145,12 +174,12 @@ function Perbandingan() {
                       </td>
                       <td className="num p-3 text-right">{geser(b.pergeseran)}</td>
                       <td className="p-3">
-                        <LencanaStatus status={b.status_bentham} />
+                        <LencanaStatus status={b.status_bentham} kant={false} />
                       </td>
                       <td className="p-3">
-                        <LencanaStatus status={b.status_akhir} />
+                        <LencanaStatus status={b.status_akhir} kant={b.wajib_kant} />
                       </td>
-                      <td className="num p-3 text-right">{b.skor_gabungan.toFixed(1)}</td>
+                      <td className="num p-3 text-right text-bentham">{b.skor_gabungan.toFixed(1)}</td>
                       <td className="p-3">
                         <span className="flex items-center gap-2">
                           <LencanaBias level={b.level_bias} />

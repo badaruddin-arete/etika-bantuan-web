@@ -47,10 +47,13 @@ export function PanelKebijakan() {
     besaranEfektif > 0 ? Math.max(0, Math.floor(draf.kuota / besaranEfektif + 1e-9)) : 0;
 
   return (
-    <section className="rounded-md border bg-card" aria-labelledby={`${id}-judul`}>
+    <section
+      className="rounded-md border border-t-2 border-t-kant bg-card"
+      aria-labelledby={`${id}-judul`}
+    >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b p-4">
         <h2 id={`${id}-judul`} className="flex items-center gap-2 text-sm font-medium">
-          <SlidersHorizontal aria-hidden className="h-4 w-4" />
+          <SlidersHorizontal aria-hidden className="h-4 w-4 text-kant" />
           Parameter kebijakan dan anggaran
         </h2>
         {terkunci ? (
@@ -114,17 +117,25 @@ export function PanelKebijakan() {
         })}
       </div>
 
-      <div className="grid gap-px border-t bg-border sm:grid-cols-[auto_1fr]">
-        <div className="bg-background px-4 py-3">
+      <div className="grid gap-3 border-t p-4 sm:grid-cols-[auto_1fr]">
+        <div className="rounded-sm border bg-background px-4 py-3">
           <div className="text-xs text-muted-foreground">Kapasitas penerima</div>
           <div className="num text-2xl font-medium">{kapasitas}</div>
         </div>
-        <div className="bg-background px-4 py-3 text-sm">
-          <div className="text-xs text-muted-foreground">Pagar etika</div>
+        <div
+          className={`rounded-sm border px-4 py-3 text-sm ${
+            !kebijakanAktif
+              ? "bg-background"
+              : pelanggaran
+                ? "border-bad bg-bad-tint text-bad"
+                : "border-kant-garis bg-kant-tint text-kant"
+          }`}
+        >
+          <div className="text-xs font-medium">Pagar etika</div>
           {!kebijakanAktif ? (
             <p>Memuat parameter server…</p>
           ) : pelanggaran ? (
-            <p role="alert" className="text-bad">
+            <p role="alert">
               {pelanggaran}
             </p>
           ) : (

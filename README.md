@@ -1,6 +1,7 @@
 # Etika Bantuan Web
 
 [![tests](https://github.com/badaruddin-arete/etika-bantuan-web/actions/workflows/tests.yml/badge.svg)](https://github.com/badaruddin-arete/etika-bantuan-web/actions/workflows/tests.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25112238.svg)](https://doi.org/10.5281/zenodo.25112238)
 
 **Antarmuka Interaktif (GitHub Pages):** https://badaruddin-arete.github.io/etika-bantuan-web/
 
